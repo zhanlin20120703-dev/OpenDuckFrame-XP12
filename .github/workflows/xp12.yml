@@ -1,0 +1,21 @@
+name: Build XP12 app
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+      - run: brew install xcodegen meson ninja cmake pkg-config
+      - name: Build
+        env:
+          ODF_SPARKLE_FEED_URL: ""
+          ODF_SPARKLE_PUBLIC_ED_KEY: ""
+        run: ./Apps/Mac/Scripts/build.sh Release
+      - run: ditto -c -k --keepParent OpenDuckFrame.app OpenDuckFrame-XP12-app.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenDuckFrame-XP12-app
+          path: OpenDuckFrame-XP12-app.zip
