@@ -13,7 +13,13 @@ jobs:
         env:
           ODF_SPARKLE_FEED_URL: ""
           ODF_SPARKLE_PUBLIC_ED_KEY: ""
-        run: ./Apps/Mac/Scripts/build.sh Release
+        shell: bash
+        run: ./Apps/Mac/Scripts/build.sh Release 2>&1 | tee build.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-log
+          path: build.log
       - run: ditto -c -k --keepParent OpenDuckFrame.app OpenDuckFrame-XP12-app.zip
       - uses: actions/upload-artifact@v4
         with:
